@@ -613,7 +613,9 @@ static int __init skip_initramfs_param(char *str)
 {
 	if (*str)
 		return 0;
-	do_skip_initramfs = 1;
+	/* pmOS: Ignore skip_initramfs from bootloader to allow initramfs to run */
+	pr_warn("skip_initramfs ignored (pmOS patch)\n");
+	/* do_skip_initramfs = 1; */
 	return 1;
 }
 __setup("skip_initramfs", skip_initramfs_param);
